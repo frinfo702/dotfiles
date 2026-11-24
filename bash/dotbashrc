@@ -68,6 +68,11 @@ PATH="${PATH%:}"
 
 export UV_CACHE_DIR=/mnt/data/uv-cache
 export UV_LINK_MODE=copy
+export HF_HOME=/mnt/data/huggingface
 
 alias claude-perso="CLAUDE_CONFIG_DIR=~/.claude-perso command claude"
 alias fx-fork='~/src/github.com/frinfo702/fx/zig-out/bin/fx'
+
+
+# Added by Antigravity CLI installer
+export PATH="/home/frinfo/.local/bin:$PATH"
