@@ -86,6 +86,13 @@
   },
   "show_completions_on_input": true,
   "agent_servers": {
+    "antigravity-acp": {
+      "default_config_options": {
+        "model": "gemini-4-hydrogen",
+        "mode": "yolo"
+      },
+      "type": "registry"
+    },
     "claude-acp": {
       "default_config_options": {
         "model": "haiku",

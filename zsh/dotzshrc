@@ -100,3 +100,7 @@ export PATH="$PATH:$(go env GOPATH)/bin"
 alias fx-fork='~/src/github.com/frinfo702/fx/zig-out/bin/fx'
 
 export EDITOR='hx'
+
+
+# Added by Antigravity CLI installer
+export PATH="/Users/ken702/.local/bin:$PATH"
