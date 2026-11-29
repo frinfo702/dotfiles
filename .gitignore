@@ -99,3 +99,6 @@ result-*
 
 # Karabiner-Elements
 karabiner/automatic_backups/
+
+# rex: per-machine state (now in ~/.local/state/rex)
+rex/projects.json

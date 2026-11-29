@@ -1,8 +1,22 @@
 require("rexdiff")
-require("projects").setup{
-	worktrees = "~/.rex-worktrees",
-	roots = { "~/src" }
-}
+
+-- Per-machine settings (see machine.lua): defaults, then machines/<name>.lua,
+-- where <name> is the Tailscale hostname (or the host name).
+-- The machine is known only once an action runs (the Tailscale name needs the
+-- server API), so the defaults apply until then.
+local machine = require("machine")
+
+-- New Session in Project… is the one project picker.
+local project_opts = {}
+for k, v in pairs(machine.defaults.projects) do
+	project_opts[k] = v
+end
+project_opts.key = "alt+cmd+p"
+project_opts.resolve = function()
+	local _, settings = machine.get()
+	return settings.projects
+end
+require("projects").setup(project_opts)
 
 -- ===========================================================================
 -- tmux (~/.tmux.conf, ~/.tmux/base.conf): nothing to bind.
@@ -161,9 +175,9 @@ rex.bind("tmux/o", "pane.focus_next")
 rex.bind("tmux/x", "then_normal", { action = "pane.close" })
 
 -- ===========================================================================
--- Pickers (rex.ui.pick): cd the focused terminal into a project under ~/src
--- (laid out ghq-style as <host>/<owner>/<repo>) or a git worktree.
--- Replaces `g` (ghq-fzf) in zsh/dotzshrc.
+-- Pickers (rex.ui.pick): cd the focused terminal into a git worktree, and
+-- clone into ~/src/<host>/<owner>/<repo> (ghq-style).
+-- Projects are opened with New Session in Project… (projects.lua).
 -- ===========================================================================
 local TERMINAL = "com.superlogical.terminal"
 local HOME = os.getenv("HOME")
@@ -211,33 +225,6 @@ local function cwd_of(ctx)
 	local proc = rex.block.call(TERMINAL, "process", { block_id = ctx.block_id })
 	return proc and proc.foreground and proc.foreground.cwd
 end
-
-rex.action({
-	name = "project_picker",
-	title = "Go to Project…",
-	run = function(ctx)
-		-- List via the terminal, not rex.exec: this Lua runs on the local
-		-- server, but the terminal may be on another host with its own ~/src.
-		local function ls(path)
-			local r = rex.block.call(TERMINAL, "list_dir", { block_id = ctx.block_id, path = path })
-			return (r and r.status == "ok" and r.entries) or {}
-		end
-		-- ponytail: takes every <host>/<owner>/<repo> dir without checking .git.
-		local items = {}
-		for _, h in ipairs(ls("~/src")) do
-			for _, o in ipairs(ls("~/src/" .. h.name)) do
-				for _, r in ipairs(ls("~/src/" .. h.name .. "/" .. o.name)) do
-					local path = "~/src/" .. h.name .. "/" .. o.name .. "/" .. r.name
-					items[#items + 1] = { id = path, title = o.name .. "/" .. r.name, subtitle = path, icon = "folder" }
-				end
-			end
-		end
-		local dir = rex.ui.pick({ title = "Go to project", placeholder = "Filter projects", items = items })
-		if dir then
-			cd_to(ctx, dir)
-		end
-	end,
-})
 
 rex.action({
 	name = "worktree_picker",
@@ -312,7 +299,7 @@ rex.action({
 })
 
 -- New worktrees go in <main>/.worktrees/<branch>, not beside <main>, so
--- Go to Project doesn't list them as projects.
+-- New Session in Project… doesn't list them as projects.
 rex.action({
 	name = "worktree_new",
 	title = "New Worktree…",
@@ -363,7 +350,6 @@ rex.action({
 	end,
 })
 
-rex.bind("alt+cmd+p", "project_picker")
 rex.bind("alt+cmd+w", "worktree_picker")
 rex.bind("alt+cmd+n", "worktree_new")
 rex.bind("alt+cmd+c", "clone_repository")

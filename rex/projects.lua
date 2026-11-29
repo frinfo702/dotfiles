@@ -18,7 +18,9 @@
 --       key       = "alt+cmd+n",        -- false to bind nothing
 --       worktrees = "~/.rex/worktrees", -- where new worktrees are made
 --       roots     = { "~/Code" },       -- folders whose repositories are
---                                       -- listed without being added
+--                                       -- listed without being added; an
+--                                       -- entry may be { path = "~/src",
+--                                       -- depth = 3 } for nested layouts
 --     }
 --
 -- Written for Lua 5.1 (what Rex embeds) and for init.lua, which runs
@@ -45,8 +47,43 @@ local config = {
 	key = "alt+cmd+n",
 	worktrees = nil, -- nil means <home>/.rex/worktrees
 	roots = {},
-	state_file = nil, -- nil means <config dir>/rex/projects.json
+	state_file = nil, -- nil means <state dir>/rex/projects.json
+	resolve = nil, -- a function returning more options, called as each action
+	-- starts, for settings that can only be known then (such as which machine
+	-- this is, which needs the server API)
 }
+
+-- state is the project list, read on first use (see load_state).
+local state = nil
+
+-- apply changes the settings in opts other than key, the ones that may also
+-- change while the server runs.
+local function apply(opts)
+	if opts.worktrees ~= nil then
+		config.worktrees = opts.worktrees
+	end
+	if opts.roots ~= nil then
+		config.roots = opts.roots
+	end
+	if opts.state_file ~= nil and opts.state_file ~= config.state_file then
+		config.state_file = opts.state_file
+		state = nil
+	end
+end
+
+-- resolve applies what config.resolve returns. An error there is logged and
+-- the settings stay as they were.
+local function resolve()
+	if config.resolve == nil then
+		return
+	end
+	local ok, opts = pcall(config.resolve)
+	if not ok then
+		rex.log("warn", "projects: resolve: " .. tostring(opts))
+	elseif type(opts) == "table" then
+		apply(opts)
+	end
+end
 
 -- The key that is bound now, so that setup can move it.
 local bound_key = nil
@@ -131,19 +168,22 @@ end
 ---------------------------------------------------------------------------
 
 -- state is { projects = { path, ... }, last = { [path] = choice } }, where a
--- choice is "current", a worktree's folder, or "new".
-local state = nil
+-- choice is "current", a worktree's folder, or "new". It is declared above,
+-- with the settings.
 
 -- state_path returns where the state is kept, or nil when there is nowhere.
+-- It is in the state folder, not the config folder: the list holds this
+-- machine's absolute paths, and the config folder is often shared between
+-- machines (dotfiles).
 local function state_path()
 	if config.state_file then
 		return expand(config.state_file)
 	end
 	local base
 	if is_windows then
-		base = env("APPDATA")
+		base = env("LOCALAPPDATA") or env("APPDATA")
 	else
-		base = env("XDG_CONFIG_HOME") or (home ~= "" and (home .. "/.config") or nil)
+		base = env("XDG_STATE_HOME") or (home ~= "" and (home .. "/.local/state") or nil)
 	end
 	if base == nil then
 		return nil
@@ -321,20 +361,42 @@ end
 -- Projects
 ---------------------------------------------------------------------------
 
--- scan lists the repositories directly under each folder in config.roots,
--- as paths. Only folders are searched, one level down, so it stays quick.
-local function scan()
-	local found = {}
-	local roots = config.roots
+-- root_spec reads an entry of config.roots, a path or { path =, depth = },
+-- as the expanded path and how many folders down repositories are looked for.
+local function root_spec(entry)
+	if type(entry) == "table" then
+		return expand(entry.path or entry[1] or ""), tonumber(entry.depth) or 1
+	end
+	return expand(entry), 1
+end
+
+-- first_root returns the first folder in the roots, or nil.
+local function first_root()
 	local from_env = env("REX_PROJECTS")
 	if from_env then
-		roots = { from_env }
-		for _, r in ipairs(config.roots) do
-			roots[#roots + 1] = r
-		end
+		return expand(from_env)
 	end
-	for _, root in ipairs(roots) do
-		root = expand(root)
+	if config.roots[1] then
+		return (root_spec(config.roots[1]))
+	end
+	return nil
+end
+
+-- scan lists the repositories under each folder in config.roots, as paths,
+-- down to each root's depth (1 means directly under it). Only that many
+-- levels are searched, so it stays quick.
+local function scan()
+	local found, seen = {}, {}
+	local roots = {}
+	local from_env = env("REX_PROJECTS")
+	if from_env then
+		roots[1] = from_env
+	end
+	for _, r in ipairs(config.roots) do
+		roots[#roots + 1] = r
+	end
+	for _, entry in ipairs(roots) do
+		local root, depth = root_spec(entry)
 		if is_windows then
 			-- dir /b /ad lists folder names only.
 			local r = rex.exec({ "cmd", "/c", "dir", "/b", "/ad", (root:gsub("/", "\\")) })
@@ -355,15 +417,18 @@ local function scan()
 				"-mindepth",
 				"2",
 				"-maxdepth",
-				"2",
+				tostring(depth + 1),
 				"-name",
 				".git",
 				"-print0",
 			})
-			if r ~= nil and r.ok then
+			-- find exits non-zero when one folder is unreadable but still prints
+			-- the rest, so take whatever it printed.
+			if r ~= nil and r.stdout ~= nil then
 				for hit in r.stdout:gmatch("[^%z]+") do
 					local path = hit:match("^(.*)/%.git$")
-					if path then
+					if path and not seen[path] then
+						seen[path] = true
 						found[#found + 1] = path
 					end
 				end
@@ -510,9 +575,7 @@ end
 local ADD_HERE = "\0here"
 local UP = "\0up"
 local function add_project()
-	local dir = config.roots[1] and expand(config.roots[1])
-		or env("REX_PROJECTS") and expand(env("REX_PROJECTS"))
-		or slashes(home)
+	local dir = first_root() or slashes(home)
 	if dir == "" or not is_folder(dir) then
 		dir = "/"
 	end
@@ -683,6 +746,7 @@ end
 
 -- run is the body of New Session in Project…
 local function run(ctx)
+	resolve()
 	-- The projects are on this server's machine. A session on another host
 	-- would start in a folder that may not exist there.
 	if ctx ~= nil and ctx.server ~= nil then
@@ -809,6 +873,7 @@ end
 
 -- remove_run is the body of Remove Project from List….
 local function remove_run()
+	resolve()
 	local s = load_state()
 	if #s.projects == 0 then
 		return
@@ -875,15 +940,9 @@ end
 -- M.setup changes the settings it is given and leaves the rest as they were.
 function M.setup(opts)
 	opts = opts or {}
-	if opts.worktrees ~= nil then
-		config.worktrees = opts.worktrees
-	end
-	if opts.roots ~= nil then
-		config.roots = opts.roots
-	end
-	if opts.state_file ~= nil then
-		config.state_file = opts.state_file
-		state = nil
+	apply(opts)
+	if opts.resolve ~= nil then
+		config.resolve = opts.resolve
 	end
 	if opts.key ~= nil then
 		bind_key(opts.key)
@@ -910,6 +969,7 @@ M._internal = {
 	run = run,
 	config = config,
 	subfolders = subfolders,
+	scan = scan,
 	parent_of = parent_of,
 	is_folder = is_folder,
 	reset = function()
