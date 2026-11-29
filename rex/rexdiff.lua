@@ -9,6 +9,7 @@ local settings = {
 	-- layout = "unified", -- split (side by side when it fits) or unified
 	-- guide_agent = "claude -p", -- the agent that writes the Guide tab
 	editor = "hx", -- rexdiff does not get $EDITOR from Rex
+	renderer = "kitty",
 }
 
 -- rexdiff code below. Install and upgrades replace it. Do not edit this line.
