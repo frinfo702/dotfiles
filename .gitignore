@@ -102,3 +102,6 @@ karabiner/automatic_backups/
 
 # rex: per-machine state (now in ~/.local/state/rex)
 rex/projects.json
+
+# dotagents: skills are reproduced from .skill-lock.json
+dotagents/skills/
