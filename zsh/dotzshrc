@@ -80,13 +80,12 @@ alias claude-perso='CLAUDE_CONFIG_DIR=~/.claude-personal command claude'
 
 
 # bun completions
-[ -s "/Users/ken702/.bun/_bun" ] && source "/Users/ken702/.bun/_bun"
+[ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
 
 alias rm="rm -i"
 
-. "$HOME/.atuin/bin/env"
-
-eval "$(atuin init zsh)"
+[ -f "$HOME/.atuin/bin/env" ] && . "$HOME/.atuin/bin/env"
+command -v atuin >/dev/null && eval "$(atuin init zsh)"
 
 source ~/src/github.com/frinfo702/dotfiles/zsh/pr-challenge.zsh
 source ~/src/github.com/frinfo702/dotfiles/zsh/q.zsh
@@ -100,7 +99,3 @@ export PATH="$PATH:$(go env GOPATH)/bin"
 alias fx-fork='~/src/github.com/frinfo702/fx/zig-out/bin/fx'
 
 export EDITOR='hx'
-
-
-# Added by Antigravity CLI installer
-export PATH="/Users/ken702/.local/bin:$PATH"
