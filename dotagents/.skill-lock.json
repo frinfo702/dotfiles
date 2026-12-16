@@ -1,300 +1,4 @@
 {
-  "version": 3,
-  "skills": {
-    "0-autoresearch-skill": {
-      "source": "orchestra-research/ai-research-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/orchestra-research/ai-research-skills.git",
-      "skillPath": "0-autoresearch-skill/SKILL.md",
-      "skillFolderHash": "507c103b02c3498020c16b836b9a611cf2c2caff",
-      "installedAt": "2026-04-28T10:12:28Z",
-      "updatedAt": "2026-05-02T14:07:56Z"
-    },
-    "20-ml-paper-writing": {
-      "source": "orchestra-research/ai-research-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/orchestra-research/ai-research-skills.git",
-      "skillPath": "20-ml-paper-writing/SKILL.md",
-      "skillFolderHash": "5b2e6c38f400f14cd2a33ca497558d89fec93c2f",
-      "installedAt": "2026-04-28T10:12:28Z",
-      "updatedAt": "2026-05-02T14:07:56Z"
-    },
-    "find-skills": {
-      "source": "vercel-labs/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/vercel-labs/skills.git",
-      "skillPath": "skills/find-skills/SKILL.md",
-      "skillFolderHash": "3013fdeb8a11b10b1eb795ec3ae8bfca38f7c26d",
-      "installedAt": "2026-01-27T01:08:25.755Z",
-      "updatedAt": "2026-05-24T06:29:15.404Z"
-    },
-    "gh-stack": {
-      "source": "github/gh-stack",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/github/gh-stack.git",
-      "skillPath": "skills/gh-stack/SKILL.md",
-      "skillFolderHash": "bde7bcf5a96697d31aa55b33565fa0ff002167ca",
-      "installedAt": "2026-10-07T08:54:25Z",
-      "updatedAt": "2026-10-07T08:54:25Z"
-    },
-    "grill-me": {
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/mattpocock/skills.git",
-      "skillPath": "skills/productivity/grill-me/SKILL.md",
-      "skillFolderHash": "2a1ad17028306ebe45f0e49703fa28b9b2e7f499",
-      "installedAt": "2026-06-07T09:47:17.126Z",
-      "updatedAt": "2026-06-07T09:47:17.126Z"
-    },
-    "grill-with-docs": {
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/mattpocock/skills.git",
-      "skillPath": "skills/engineering/grill-with-docs/SKILL.md",
-      "skillFolderHash": "2c3a4e48571bfe42203ed7b49cae85f31ef4b6f2",
-      "installedAt": "2026-06-07T09:47:17.128Z",
-      "updatedAt": "2026-06-07T09:47:17.128Z"
-    },
-    "mintlify": {
-      "source": "mintlify.com",
-      "sourceType": "well-known",
-      "sourceUrl": "https://mintlify.com/docs/.well-known/skills/mintlify/SKILL.md",
-      "skillFolderHash": "",
-      "installedAt": "2026-04-13T10:46:03.948Z",
-      "updatedAt": "2026-04-13T10:46:03.948Z"
-    },
-    "mintlify-api": {
-      "source": "mintlify.com",
-      "sourceType": "well-known",
-      "sourceUrl": "https://mintlify.com/docs/.well-known/skills/mintlify-api/SKILL.md",
-      "skillFolderHash": "",
-      "installedAt": "2026-04-13T10:46:03.949Z",
-      "updatedAt": "2026-04-13T10:46:03.949Z"
-    },
-    "mintlify-docs": {
-      "source": "mintlify.com",
-      "sourceType": "well-known",
-      "sourceUrl": "https://mintlify.com/docs/.well-known/skills/mintlify-docs/SKILL.md",
-      "skillFolderHash": "",
-      "installedAt": "2026-04-13T10:46:03.949Z",
-      "updatedAt": "2026-04-13T10:46:03.949Z"
-    },
-    "skill-creator": {
-      "source": "anthropics/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/anthropics/skills.git",
-      "skillPath": "skills/skill-creator/SKILL.md",
-      "skillFolderHash": "7bd8fc459f09f0e14dcc2adbb4a5a58e60ea755c",
-      "installedAt": "2026-02-04T05:09:09.079Z",
-      "updatedAt": "2026-02-04T05:09:09.079Z"
-    },
-    "tdd": {
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/mattpocock/skills.git",
-      "skillPath": "skills/engineering/tdd/SKILL.md",
-      "skillFolderHash": "75beb3030b4c979205dd771ff85ac600baeb68f4",
-      "installedAt": "2026-06-07T09:47:17.129Z",
-      "updatedAt": "2026-06-07T09:47:17.129Z"
-    },
-    "typst-writing-document": {
-      "source": "Myriad-Dreamin/tinymist",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/Myriad-Dreamin/tinymist.git",
-      "skillPath": ".codex/skills/typst-writing-document/SKILL.md",
-      "skillFolderHash": "6186c6316e6497ccb9254833a0ea8564a9755c68",
-      "installedAt": "2026-04-05T13:24:30.315Z",
-      "updatedAt": "2026-04-05T13:24:30.315Z"
-    },
-    "uv-package-manager": {
-      "source": "wshobson/agents",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/wshobson/agents.git",
-      "skillPath": "plugins/python-development/skills/uv-package-manager/SKILL.md",
-      "skillFolderHash": "cd5fceeaba8a0831758d9f82403658737cc3b5f1",
-      "installedAt": "2026-03-21T01:00:05.395Z",
-      "updatedAt": "2026-03-21T01:00:05.395Z"
-    },
-    "agent-memory-repo": {
-      "source": "AgentMemoryRepo/agentmemoryrepo",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/AgentMemoryRepo/agentmemoryrepo.git",
-      "skillPath": "skills/agent-memory-repo/SKILL.md",
-      "skillFolderHash": "409d45a18722d66ddfe6ffe14bbc1ecf6d17262e",
-      "installedAt": "2026-10-08T13:48:04.796Z",
-      "updatedAt": "2026-10-08T13:48:04.796Z"
-    },
-    "invoke-bot": {
-      "source": "frinfo702/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/frinfo702/skills.git",
-      "commit": "48dbe7f72d03572395ff93efef05d8cb8f2781f3",
-      "skillPath": "skills/invoke-bot/SKILL.md",
-      "skillFolderHash": "bdced31e0f066dea33509387552bf82ab7863d0e",
-      "installedAt": "2026-10-31T01:53:36.687Z",
-      "updatedAt": "2026-11-26T05:57:39.966Z"
-    },
-    "assist-research": {
-      "source": "frinfo702/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/frinfo702/skills.git",
-      "commit": "48dbe7f72d03572395ff93efef05d8cb8f2781f3",
-      "skillPath": "skills/assist-research/SKILL.md",
-      "skillFolderHash": "7f28daebf003454073d6e5a43fed042c7a1ab681",
-      "installedAt": "2026-11-09T14:33:23.246Z",
-      "updatedAt": "2026-11-26T05:57:39.958Z"
-    },
-    "create-ml-experiment-pr": {
-      "source": "frinfo702/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/frinfo702/skills.git",
-      "commit": "48dbe7f72d03572395ff93efef05d8cb8f2781f3",
-      "skillPath": "skills/create-ml-experiment-pr/SKILL.md",
-      "skillFolderHash": "36cdfe2310ffd41b20b2b3d42356f9a1e0c97d49",
-      "installedAt": "2026-11-09T14:33:23.249Z",
-      "updatedAt": "2026-11-26T05:57:39.963Z"
-    },
-    "draw-typst-figure": {
-      "source": "frinfo702/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/frinfo702/skills.git",
-      "commit": "48dbe7f72d03572395ff93efef05d8cb8f2781f3",
-      "skillPath": "skills/draw-typst-figure/SKILL.md",
-      "skillFolderHash": "71dc299b23e2e4a2102db2eeff6921261105a644",
-      "installedAt": "2026-11-09T14:33:23.250Z",
-      "updatedAt": "2026-11-26T05:57:39.965Z"
-    },
-    "invoke-ghost": {
-      "source": "frinfo702/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/frinfo702/skills.git",
-      "commit": "48dbe7f72d03572395ff93efef05d8cb8f2781f3",
-      "skillPath": "skills/invoke-ghost/SKILL.md",
-      "skillFolderHash": "e9f4ef61b3bba7410320b04492de6d5f386dd911",
-      "installedAt": "2026-11-09T14:33:23.252Z",
-      "updatedAt": "2026-11-26T05:57:39.966Z"
-    },
-    "invoke-monk": {
-      "source": "frinfo702/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/frinfo702/skills.git",
-      "commit": "48dbe7f72d03572395ff93efef05d8cb8f2781f3",
-      "skillPath": "skills/invoke-monk/SKILL.md",
-      "skillFolderHash": "f912bcab67102d0730f22a31fe38b2409451a9bf",
-      "installedAt": "2026-11-09T14:33:23.253Z",
-      "updatedAt": "2026-11-26T05:57:39.967Z"
-    },
-    "make-clear-linear-task": {
-      "source": "frinfo702/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/frinfo702/skills.git",
-      "commit": "48dbe7f72d03572395ff93efef05d8cb8f2781f3",
-      "skillPath": "skills/make-clear-linear-task/SKILL.md",
-      "skillFolderHash": "7524b0738c1bd679fb16b533c89148e90e72e430",
-      "installedAt": "2026-11-09T14:33:23.253Z",
-      "updatedAt": "2026-11-26T05:57:39.968Z"
-    },
-    "make-research-figure": {
-      "source": "frinfo702/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/frinfo702/skills.git",
-      "commit": "48dbe7f72d03572395ff93efef05d8cb8f2781f3",
-      "skillPath": "skills/make-research-figure/SKILL.md",
-      "skillFolderHash": "8c47fe2aff341119ceab04bde496ea1a4f9eefc3",
-      "installedAt": "2026-11-09T14:33:23.254Z",
-      "updatedAt": "2026-11-26T05:57:39.969Z"
-    },
-    "make-research-slides": {
-      "source": "frinfo702/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/frinfo702/skills.git",
-      "commit": "48dbe7f72d03572395ff93efef05d8cb8f2781f3",
-      "skillPath": "skills/make-research-slides/SKILL.md",
-      "skillFolderHash": "3a6f1472c691c8bedea8127e4d16500180e8bd4f",
-      "installedAt": "2026-11-09T14:33:23.255Z",
-      "updatedAt": "2026-11-26T05:57:39.970Z"
-    },
-    "mitigate-prose-density": {
-      "source": "frinfo702/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/frinfo702/skills.git",
-      "commit": "48dbe7f72d03572395ff93efef05d8cb8f2781f3",
-      "skillPath": "skills/mitigate-prose-density/SKILL.md",
-      "skillFolderHash": "f8021d205052178e9b512fde7bab49ec44bc0fee",
-      "installedAt": "2026-11-09T14:33:23.256Z",
-      "updatedAt": "2026-11-26T05:57:39.970Z"
-    },
-    "review-resume": {
-      "source": "frinfo702/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/frinfo702/skills.git",
-      "commit": "48dbe7f72d03572395ff93efef05d8cb8f2781f3",
-      "skillPath": "skills/review-resume/SKILL.md",
-      "skillFolderHash": "121a79aa8fc4133094056e689379b039afd9cd5c",
-      "installedAt": "2026-11-09T14:33:23.256Z",
-      "updatedAt": "2026-11-26T05:57:39.972Z"
-    },
-    "rule-of-one": {
-      "source": "frinfo702/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/frinfo702/skills.git",
-      "commit": "48dbe7f72d03572395ff93efef05d8cb8f2781f3",
-      "skillPath": "skills/rule-of-one/SKILL.md",
-      "skillFolderHash": "08fd037a1030fe4577699363345dd1128155402e",
-      "installedAt": "2026-11-09T14:33:23.257Z",
-      "updatedAt": "2026-11-26T05:57:39.973Z"
-    },
-    "teachme": {
-      "source": "frinfo702/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/frinfo702/skills.git",
-      "commit": "48dbe7f72d03572395ff93efef05d8cb8f2781f3",
-      "skillPath": "skills/teachme/SKILL.md",
-      "skillFolderHash": "3e6727a1eecdd94d7c440415a6609f850f7c5d35",
-      "installedAt": "2026-11-09T14:33:23.257Z",
-      "updatedAt": "2026-11-26T05:57:39.973Z"
-    },
-    "audit-push": {
-      "source": "frinfo702/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/frinfo702/skills.git",
-      "commit": "48dbe7f72d03572395ff93efef05d8cb8f2781f3",
-      "skillPath": "skills/audit-push/SKILL.md",
-      "skillFolderHash": "c49c07279fc8a7f96c526387a2a2ad02848a5100",
-      "installedAt": "2026-11-13T08:35:35.522Z",
-      "updatedAt": "2026-11-26T05:57:39.962Z"
-    },
-    "review-diff": {
-      "source": "frinfo702/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/frinfo702/skills.git",
-      "commit": "48dbe7f72d03572395ff93efef05d8cb8f2781f3",
-      "skillPath": "skills/review-diff/SKILL.md",
-      "skillFolderHash": "6f73efc2aba796c68d4bff03f79ace794bfe20fa",
-      "installedAt": "2026-11-13T08:35:35.530Z",
-      "updatedAt": "2026-11-26T05:57:39.971Z"
-    },
-    "disassemble-problem": {
-      "source": "frinfo702/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/frinfo702/skills.git",
-      "commit": "48dbe7f72d03572395ff93efef05d8cb8f2781f3",
-      "skillPath": "skills/disassemble-problem/SKILL.md",
-      "skillFolderHash": "fb97f7b50d9ca552c7bd62665879d6129e16110a",
-      "installedAt": "2026-11-26T05:57:39.964Z",
-      "updatedAt": "2026-11-26T05:57:39.964Z"
-    },
-    "papervizagent": {
-      "source": "frinfo702/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/frinfo702/skills.git",
-      "commit": "48dbe7f72d03572395ff93efef05d8cb8f2781f3",
-      "skillPath": "skills/papervizagent/SKILL.md",
-      "skillFolderHash": "a9a4d2d20bc2d90c8227593bc0b0a369e83fe9eb",
-      "installedAt": "2026-11-26T05:57:39.971Z",
-      "updatedAt": "2026-11-26T05:57:39.971Z"
-    }
-  },
   "dismissed": {
     "findSkillsPrompt": true
   },
@@ -307,12 +11,370 @@
     "fx",
     "gemini-cli",
     "github-copilot",
+    "goose",
     "kilo",
     "kimi-code-cli",
     "opencode",
     "pi",
     "warp",
     "zed",
+    "zencoder",
     "claude-code"
-  ]
+  ],
+  "skills": {
+    "0-autoresearch-skill": {
+      "installedAt": "2026-04-28T10:12:28Z",
+      "skillFolderHash": "507c103b02c3498020c16b836b9a611cf2c2caff",
+      "skillPath": "0-autoresearch-skill/SKILL.md",
+      "source": "orchestra-research/ai-research-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/orchestra-research/ai-research-skills.git",
+      "updatedAt": "2026-05-02T14:07:56Z"
+    },
+    "20-ml-paper-writing": {
+      "installedAt": "2026-04-28T10:12:28Z",
+      "skillFolderHash": "5b2e6c38f400f14cd2a33ca497558d89fec93c2f",
+      "skillPath": "20-ml-paper-writing/SKILL.md",
+      "source": "orchestra-research/ai-research-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/orchestra-research/ai-research-skills.git",
+      "updatedAt": "2026-05-02T14:07:56Z"
+    },
+    "agent-memory-repo": {
+      "installedAt": "2026-10-08T13:48:04.796Z",
+      "skillFolderHash": "409d45a18722d66ddfe6ffe14bbc1ecf6d17262e",
+      "skillPath": "skills/agent-memory-repo/SKILL.md",
+      "source": "AgentMemoryRepo/agentmemoryrepo",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/AgentMemoryRepo/agentmemoryrepo.git",
+      "updatedAt": "2026-10-08T13:48:04.796Z"
+    },
+    "assist-research": {
+      "commit": "d89caaaf4e3dfa490add5363feaa3f15e69e3450",
+      "installedAt": "2026-11-09T14:33:23.246Z",
+      "skillFolderHash": "1d7224661fca4997f6d363468cb33e08f1da5528",
+      "skillPath": "skills/assist-research/SKILL.md",
+      "source": "frinfo702/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/frinfo702/skills.git",
+      "updatedAt": "2026-12-13T14:31:49.603Z"
+    },
+    "audit-push": {
+      "commit": "d89caaaf4e3dfa490add5363feaa3f15e69e3450",
+      "installedAt": "2026-11-13T08:35:35.522Z",
+      "skillFolderHash": "7d4df7885c119f2f5df0d78962bdb5a3609456c1",
+      "skillPath": "skills/audit-push/SKILL.md",
+      "source": "frinfo702/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/frinfo702/skills.git",
+      "updatedAt": "2026-12-13T14:31:49.604Z"
+    },
+    "create-ml-experiment-pr": {
+      "commit": "d89caaaf4e3dfa490add5363feaa3f15e69e3450",
+      "installedAt": "2026-11-09T14:33:23.249Z",
+      "skillFolderHash": "33a79b2e19a7f7b9d5c2ffc08809b6bc1553f911",
+      "skillPath": "skills/create-ml-experiment-pr/SKILL.md",
+      "source": "frinfo702/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/frinfo702/skills.git",
+      "updatedAt": "2026-12-13T14:31:49.605Z"
+    },
+    "disassemble-problem": {
+      "commit": "d89caaaf4e3dfa490add5363feaa3f15e69e3450",
+      "installedAt": "2026-11-26T05:57:39.964Z",
+      "skillFolderHash": "a1a87964050e2d988a15dae144ec87928bb4c6a8",
+      "skillPath": "skills/disassemble-problem/SKILL.md",
+      "source": "frinfo702/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/frinfo702/skills.git",
+      "updatedAt": "2026-12-13T14:31:49.605Z"
+    },
+    "draw-typst-figure": {
+      "commit": "48dbe7f72d03572395ff93efef05d8cb8f2781f3",
+      "installedAt": "2026-11-09T14:33:23.250Z",
+      "skillFolderHash": "71dc299b23e2e4a2102db2eeff6921261105a644",
+      "skillPath": "skills/draw-typst-figure/SKILL.md",
+      "source": "frinfo702/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/frinfo702/skills.git",
+      "updatedAt": "2026-11-26T05:57:39.965Z"
+    },
+    "eng-practices": {
+      "commit": "d89caaaf4e3dfa490add5363feaa3f15e69e3450",
+      "installedAt": "2026-12-02T12:54:03.904Z",
+      "skillFolderHash": "0ec1aaf7e38663cc369108885dee0d47e5a2bc48",
+      "skillPath": "skills/eng-practices/SKILL.md",
+      "source": "frinfo702/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/frinfo702/skills.git",
+      "updatedAt": "2026-12-13T14:31:49.606Z"
+    },
+    "figures": {
+      "commit": "d89caaaf4e3dfa490add5363feaa3f15e69e3450",
+      "installedAt": "2026-12-02T12:54:03.904Z",
+      "skillFolderHash": "4e35718b52fe139ef65e44b67f67f580ba7b70c1",
+      "skillPath": "skills/figures/SKILL.md",
+      "source": "frinfo702/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/frinfo702/skills.git",
+      "updatedAt": "2026-12-13T14:31:49.606Z"
+    },
+    "find-skills": {
+      "installedAt": "2026-01-27T01:08:25.755Z",
+      "skillFolderHash": "3013fdeb8a11b10b1eb795ec3ae8bfca38f7c26d",
+      "skillPath": "skills/find-skills/SKILL.md",
+      "source": "vercel-labs/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/vercel-labs/skills.git",
+      "updatedAt": "2026-05-24T06:29:15.404Z"
+    },
+    "gh-stack": {
+      "installedAt": "2026-10-07T08:54:25Z",
+      "skillFolderHash": "bde7bcf5a96697d31aa55b33565fa0ff002167ca",
+      "skillPath": "skills/gh-stack/SKILL.md",
+      "source": "github/gh-stack",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/github/gh-stack.git",
+      "updatedAt": "2026-10-07T08:54:25Z"
+    },
+    "grill-me": {
+      "installedAt": "2026-06-07T09:47:17.126Z",
+      "skillFolderHash": "2a1ad17028306ebe45f0e49703fa28b9b2e7f499",
+      "skillPath": "skills/productivity/grill-me/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/mattpocock/skills.git",
+      "updatedAt": "2026-06-07T09:47:17.126Z"
+    },
+    "grill-with-docs": {
+      "installedAt": "2026-06-07T09:47:17.128Z",
+      "skillFolderHash": "2c3a4e48571bfe42203ed7b49cae85f31ef4b6f2",
+      "skillPath": "skills/engineering/grill-with-docs/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/mattpocock/skills.git",
+      "updatedAt": "2026-06-07T09:47:17.128Z"
+    },
+    "invoke-bot": {
+      "commit": "d89caaaf4e3dfa490add5363feaa3f15e69e3450",
+      "installedAt": "2026-10-31T01:53:36.687Z",
+      "skillFolderHash": "bdced31e0f066dea33509387552bf82ab7863d0e",
+      "skillPath": "skills/invoke-bot/SKILL.md",
+      "source": "frinfo702/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/frinfo702/skills.git",
+      "updatedAt": "2026-12-13T14:31:49.607Z"
+    },
+    "invoke-ghost": {
+      "commit": "d89caaaf4e3dfa490add5363feaa3f15e69e3450",
+      "installedAt": "2026-11-09T14:33:23.252Z",
+      "skillFolderHash": "e9f4ef61b3bba7410320b04492de6d5f386dd911",
+      "skillPath": "skills/invoke-ghost/SKILL.md",
+      "source": "frinfo702/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/frinfo702/skills.git",
+      "updatedAt": "2026-12-13T14:31:49.607Z"
+    },
+    "invoke-monk": {
+      "commit": "d89caaaf4e3dfa490add5363feaa3f15e69e3450",
+      "installedAt": "2026-11-09T14:33:23.253Z",
+      "skillFolderHash": "f912bcab67102d0730f22a31fe38b2409451a9bf",
+      "skillPath": "skills/invoke-monk/SKILL.md",
+      "source": "frinfo702/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/frinfo702/skills.git",
+      "updatedAt": "2026-12-13T14:31:49.607Z"
+    },
+    "make-clear-linear-task": {
+      "commit": "d89caaaf4e3dfa490add5363feaa3f15e69e3450",
+      "installedAt": "2026-11-09T14:33:23.253Z",
+      "skillFolderHash": "bd5562d9a7e880624be0b40f1c0d3c1916459c0f",
+      "skillPath": "skills/make-clear-linear-task/SKILL.md",
+      "source": "frinfo702/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/frinfo702/skills.git",
+      "updatedAt": "2026-12-13T14:31:49.608Z"
+    },
+    "make-research-figure": {
+      "commit": "48dbe7f72d03572395ff93efef05d8cb8f2781f3",
+      "installedAt": "2026-11-09T14:33:23.254Z",
+      "skillFolderHash": "8c47fe2aff341119ceab04bde496ea1a4f9eefc3",
+      "skillPath": "skills/make-research-figure/SKILL.md",
+      "source": "frinfo702/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/frinfo702/skills.git",
+      "updatedAt": "2026-11-26T05:57:39.969Z"
+    },
+    "make-research-slides": {
+      "commit": "1231d245a9f52d2b0e7b71cf2ebe75d3cb5c7b53",
+      "installedAt": "2026-11-09T14:33:23.255Z",
+      "skillFolderHash": "46913f3f655cec64ca9c40a9a1b207821b7f552f",
+      "skillPath": "skills/make-research-slides/SKILL.md",
+      "source": "frinfo702/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/frinfo702/skills.git",
+      "updatedAt": "2026-12-02T12:54:03.907Z"
+    },
+    "mintlify": {
+      "installedAt": "2026-04-13T10:46:03.948Z",
+      "skillFolderHash": "",
+      "source": "mintlify.com",
+      "sourceType": "well-known",
+      "sourceUrl": "https://mintlify.com/docs/.well-known/skills/mintlify/SKILL.md",
+      "updatedAt": "2026-04-13T10:46:03.948Z"
+    },
+    "mintlify-api": {
+      "installedAt": "2026-04-13T10:46:03.949Z",
+      "skillFolderHash": "",
+      "source": "mintlify.com",
+      "sourceType": "well-known",
+      "sourceUrl": "https://mintlify.com/docs/.well-known/skills/mintlify-api/SKILL.md",
+      "updatedAt": "2026-04-13T10:46:03.949Z"
+    },
+    "mintlify-docs": {
+      "installedAt": "2026-04-13T10:46:03.949Z",
+      "skillFolderHash": "",
+      "source": "mintlify.com",
+      "sourceType": "well-known",
+      "sourceUrl": "https://mintlify.com/docs/.well-known/skills/mintlify-docs/SKILL.md",
+      "updatedAt": "2026-04-13T10:46:03.949Z"
+    },
+    "mitigate-prose-density": {
+      "commit": "d89caaaf4e3dfa490add5363feaa3f15e69e3450",
+      "installedAt": "2026-11-09T14:33:23.256Z",
+      "skillFolderHash": "f8021d205052178e9b512fde7bab49ec44bc0fee",
+      "skillPath": "skills/mitigate-prose-density/SKILL.md",
+      "source": "frinfo702/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/frinfo702/skills.git",
+      "updatedAt": "2026-12-13T14:31:49.608Z"
+    },
+    "ml-research-practices": {
+      "commit": "fd651956f219c7993672cf92341f5aef5fb305cc",
+      "installedAt": "2026-12-14T01:28:58.376Z",
+      "skillFolderHash": "096052aa30efb3266ba1e48237e76b432addddf6",
+      "skillPath": "skills/ml-research-practices/SKILL.md",
+      "source": "frinfo702/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/frinfo702/skills.git",
+      "updatedAt": "2026-12-14T01:28:58.376Z"
+    },
+    "my-artifact": {
+      "commit": "1231d245a9f52d2b0e7b71cf2ebe75d3cb5c7b53",
+      "installedAt": "2026-12-02T12:54:03.908Z",
+      "skillFolderHash": "9a977579b4c3863f7df9a2116bb57924073764a4",
+      "skillPath": "skills/my-artifact/SKILL.md",
+      "source": "frinfo702/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/frinfo702/skills.git",
+      "updatedAt": "2026-12-02T12:54:03.908Z"
+    },
+    "papervizagent": {
+      "commit": "d89caaaf4e3dfa490add5363feaa3f15e69e3450",
+      "installedAt": "2026-11-26T05:57:39.971Z",
+      "skillFolderHash": "a9a4d2d20bc2d90c8227593bc0b0a369e83fe9eb",
+      "skillPath": "skills/papervizagent/SKILL.md",
+      "source": "frinfo702/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/frinfo702/skills.git",
+      "updatedAt": "2026-12-13T14:31:49.609Z"
+    },
+    "review-diff": {
+      "commit": "d89caaaf4e3dfa490add5363feaa3f15e69e3450",
+      "installedAt": "2026-11-13T08:35:35.530Z",
+      "skillFolderHash": "6f73efc2aba796c68d4bff03f79ace794bfe20fa",
+      "skillPath": "skills/review-diff/SKILL.md",
+      "source": "frinfo702/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/frinfo702/skills.git",
+      "updatedAt": "2026-12-13T14:31:49.609Z"
+    },
+    "review-resume": {
+      "commit": "d89caaaf4e3dfa490add5363feaa3f15e69e3450",
+      "installedAt": "2026-11-09T14:33:23.256Z",
+      "skillFolderHash": "3d4aee5d2008b6f7946a4c8dff4799df698f5275",
+      "skillPath": "skills/review-resume/SKILL.md",
+      "source": "frinfo702/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/frinfo702/skills.git",
+      "updatedAt": "2026-12-13T14:31:49.610Z"
+    },
+    "rule-of-one": {
+      "commit": "d89caaaf4e3dfa490add5363feaa3f15e69e3450",
+      "installedAt": "2026-11-09T14:33:23.257Z",
+      "skillFolderHash": "08fd037a1030fe4577699363345dd1128155402e",
+      "skillPath": "skills/rule-of-one/SKILL.md",
+      "source": "frinfo702/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/frinfo702/skills.git",
+      "updatedAt": "2026-12-13T14:31:49.610Z"
+    },
+    "skill-creator": {
+      "installedAt": "2026-02-04T05:09:09.079Z",
+      "skillFolderHash": "7bd8fc459f09f0e14dcc2adbb4a5a58e60ea755c",
+      "skillPath": "skills/skill-creator/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/anthropics/skills.git",
+      "updatedAt": "2026-02-04T05:09:09.079Z"
+    },
+    "slides": {
+      "commit": "d89caaaf4e3dfa490add5363feaa3f15e69e3450",
+      "installedAt": "2026-12-13T14:31:49.611Z",
+      "skillFolderHash": "4f394c32681efb782e04cfd8f4f95ad5dc5015d6",
+      "skillPath": "skills/slides/SKILL.md",
+      "source": "frinfo702/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/frinfo702/skills.git",
+      "updatedAt": "2026-12-13T14:31:49.611Z"
+    },
+    "tdd": {
+      "installedAt": "2026-06-07T09:47:17.129Z",
+      "skillFolderHash": "75beb3030b4c979205dd771ff85ac600baeb68f4",
+      "skillPath": "skills/engineering/tdd/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/mattpocock/skills.git",
+      "updatedAt": "2026-06-07T09:47:17.129Z"
+    },
+    "teachme": {
+      "commit": "d89caaaf4e3dfa490add5363feaa3f15e69e3450",
+      "installedAt": "2026-11-09T14:33:23.257Z",
+      "skillFolderHash": "5baa24df614e9b5dcf8221f9f88d1add4c45cc3c",
+      "skillPath": "skills/teachme/SKILL.md",
+      "source": "frinfo702/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/frinfo702/skills.git",
+      "updatedAt": "2026-12-13T14:31:49.611Z"
+    },
+    "typst": {
+      "commit": "d89caaaf4e3dfa490add5363feaa3f15e69e3450",
+      "installedAt": "2026-12-02T12:54:03.911Z",
+      "skillFolderHash": "f6970d403bab3cfd2a2a61996bd9e91b04466fcc",
+      "skillPath": "skills/typst/SKILL.md",
+      "source": "frinfo702/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/frinfo702/skills.git",
+      "updatedAt": "2026-12-13T14:31:49.611Z"
+    },
+    "typst-writing-document": {
+      "installedAt": "2026-04-05T13:24:30.315Z",
+      "skillFolderHash": "6186c6316e6497ccb9254833a0ea8564a9755c68",
+      "skillPath": ".codex/skills/typst-writing-document/SKILL.md",
+      "source": "Myriad-Dreamin/tinymist",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/Myriad-Dreamin/tinymist.git",
+      "updatedAt": "2026-04-05T13:24:30.315Z"
+    },
+    "uv-package-manager": {
+      "installedAt": "2026-03-21T01:00:05.395Z",
+      "skillFolderHash": "cd5fceeaba8a0831758d9f82403658737cc3b5f1",
+      "skillPath": "plugins/python-development/skills/uv-package-manager/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/wshobson/agents.git",
+      "updatedAt": "2026-03-21T01:00:05.395Z"
+    }
+  },
+  "version": 3
 }

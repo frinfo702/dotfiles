@@ -200,7 +200,7 @@ local function load_state()
 	if state ~= nil then
 		return state
 	end
-	state = { projects = {}, last = {} }
+	state = { projects = {}, last = {}, remote = {} }
 	local path = state_path()
 	if io == nil or io.open == nil or path == nil then
 		return state
@@ -218,6 +218,20 @@ local function load_state()
 			for _, p in ipairs(decoded.projects) do
 				if type(p) == "string" then
 					state.projects[#state.projects + 1] = p
+				end
+			end
+		end
+		-- remote is { [server] = { path, ... } }, projects added on other servers.
+		if type(decoded.remote) == "table" then
+			for server, list in pairs(decoded.remote) do
+				if type(server) == "string" and type(list) == "table" then
+					local paths = {}
+					for _, p in ipairs(list) do
+						if type(p) == "string" then
+							paths[#paths + 1] = p
+						end
+					end
+					state.remote[server] = paths
 				end
 			end
 		end
@@ -258,7 +272,7 @@ local function save_state()
 		rex.log("warn", "projects: cannot save " .. path .. ": " .. tostring(err))
 		return
 	end
-	file:write(rex.json.encode({ projects = state.projects, last = state.last }))
+	file:write(rex.json.encode({ projects = state.projects, last = state.last, remote = state.remote }))
 	file:close()
 end
 
@@ -744,19 +758,322 @@ local function fail(message)
 	error("new_project_session: " .. tostring(message), 0)
 end
 
+---------------------------------------------------------------------------
+-- Remote sessions
+---------------------------------------------------------------------------
+
+-- This Lua runs on the server that holds init.lua. When the focused session
+-- is on another server (ctx.server), that machine's folders are read through
+-- its terminal (list_dir), and the new session is made there. There is no
+-- git there from here, so a remote project offers its current checkout and
+-- the worktrees found in <repo>/.worktrees and <worktrees>/<project>.
+
+local TERMINAL = "com.superlogical.terminal"
+
+-- remote_api returns the API helpers for the server ctx names.
+local function remote_api(ctx)
+	local ok, api = pcall(rex.server, ctx.server)
+	if ok and api ~= nil then
+		return api
+	end
+	return nil
+end
+
+-- remote_ls lists path on the focused terminal's machine, as the list_dir
+-- result, or nil when it can't be read. path may start with ~.
+local function remote_ls(ctx, api, path)
+	local args = { block_id = ctx.block_id, path = path }
+	local ok, r = pcall(rex.block.call, TERMINAL, "list_dir", args)
+	if ok and type(r) == "table" and r.status ~= nil then
+		return r.status == "ok" and r or nil
+	end
+	if api ~= nil then
+		args.session_id = ctx.session_id
+		local ok2, r2 = pcall(api.block.call, TERMINAL, "list_dir", args)
+		if ok2 and type(r2) == "table" and r2.status ~= nil then
+			return r2.status == "ok" and r2 or nil
+		end
+	end
+	return nil
+end
+
+-- remote_dirs returns the absolute paths of the folders in path, hidden ones
+-- left out, and the remote home folder.
+local function remote_dirs(ctx, api, path)
+	local r = remote_ls(ctx, api, path)
+	local dirs = {}
+	if r == nil then
+		return dirs, nil
+	end
+	local base = slashes(r.path or path):gsub("/+$", "")
+	for _, e in ipairs(r.entries or {}) do
+		if not e.file and e.name:sub(1, 1) ~= "." then
+			dirs[#dirs + 1] = base .. "/" .. e.name
+		end
+	end
+	return dirs, r.home
+end
+
+-- remote_short writes home at the start of path as ~.
+local function remote_short(path, rhome)
+	if rhome ~= nil and rhome ~= "" and path:sub(1, #rhome + 1) == rhome .. "/" then
+		return "~" .. path:sub(#rhome + 1)
+	end
+	return path
+end
+
+-- remote_projects lists the folders that are depth levels under each root.
+-- A folder is taken as a project without checking for .git.
+local function remote_projects(ctx, api)
+	local found, seen, rhome = {}, {}, nil
+	for _, entry in ipairs(config.roots) do
+		local root = type(entry) == "table" and (entry.path or entry[1]) or entry
+		local depth = type(entry) == "table" and tonumber(entry.depth) or 1
+		local level = { root }
+		for _ = 1, depth do
+			local next_level = {}
+			for _, dir in ipairs(level) do
+				local dirs, h = remote_dirs(ctx, api, dir)
+				rhome = rhome or h
+				for _, d in ipairs(dirs) do
+					next_level[#next_level + 1] = d
+				end
+			end
+			level = next_level
+		end
+		for _, p in ipairs(level) do
+			if not seen[p] then
+				seen[p] = true
+				found[#found + 1] = p
+			end
+		end
+	end
+	table.sort(found, function(a, b)
+		return basename(a):lower() < basename(b):lower()
+	end)
+	return found, rhome
+end
+
+-- sh_quote quotes s for a POSIX shell.
+local function sh_quote(s)
+	return "'" .. s:gsub("'", "'\\''") .. "'"
+end
+
+-- remote_add browses the folders on the remote machine, like add_project,
+-- and saves the one chosen. It returns the folder, or nil and why.
+local function remote_add(ctx, api, start)
+	local dir = start
+	for _ = 1, 200 do
+		local listing = remote_ls(ctx, api, dir)
+		if listing == nil then
+			return nil, "can't read " .. dir .. " on " .. ctx.server
+		end
+		dir = slashes(listing.path or dir):gsub("/+$", "")
+		if dir == "" then
+			dir = "/"
+		end
+		local rows = {
+			{ id = ADD_HERE, title = "Add " .. (dir == "/" and "/" or basename(dir)), subtitle = dir, icon = "plus" },
+		}
+		if parent_of(dir) ~= nil then
+			rows[#rows + 1] = { id = UP, title = "..", subtitle = parent_of(dir), icon = "folder" }
+		end
+		for _, e in ipairs(listing.entries or {}) do
+			if not e.file and e.name:sub(1, 1) ~= "." then
+				rows[#rows + 1] = { id = (dir == "/" and "" or dir) .. "/" .. e.name, title = e.name, icon = "folder" }
+			end
+		end
+		local picked, why = rex.ui.pick({
+			title = "Add project on " .. ctx.server,
+			placeholder = dir .. "/  (type a path to jump)",
+			allow_other = true,
+			items = rows,
+		})
+		if picked == nil then
+			return nil, why
+		end
+		if type(picked) == "table" then
+			local typed = trim(picked.text or "")
+			if typed == "" then
+				return nil, "cancelled"
+			end
+			dir = typed
+		elseif picked == ADD_HERE then
+			local s = load_state()
+			local list = s.remote[ctx.server] or {}
+			local known = false
+			for _, p in ipairs(list) do
+				known = known or p == dir
+			end
+			if not known then
+				list[#list + 1] = dir
+			end
+			s.remote[ctx.server] = list
+			save_state()
+			return dir
+		elseif picked == UP then
+			dir = parent_of(dir)
+		else
+			dir = picked
+		end
+	end
+	return nil, "too many steps"
+end
+
+-- remote_run is New Session in Project… for a session on another server.
+local function remote_run(ctx, stop)
+	local api = remote_api(ctx)
+	if api == nil then
+		fail("can't reach the server " .. ctx.server)
+	end
+	local projects, rhome = remote_projects(ctx, api)
+	local seen = {}
+	for _, p in ipairs(projects) do
+		seen[p] = true
+	end
+	for _, p in ipairs(load_state().remote[ctx.server] or {}) do
+		if not seen[p] then
+			seen[p] = true
+			projects[#projects + 1] = p
+		end
+	end
+	table.sort(projects, function(a, b)
+		return basename(a):lower() < basename(b):lower()
+	end)
+	local rows = {}
+	for _, p in ipairs(projects) do
+		local short_path = remote_short(p, rhome)
+		local owner = short_path:match("([^/]+)/[^/]+$")
+		rows[#rows + 1] = {
+			id = p,
+			title = owner and (owner .. "/" .. basename(p)) or basename(p),
+			subtitle = ctx.server .. " · " .. short_path,
+			icon = "folder",
+		}
+	end
+	rows[#rows + 1] = { id = ADD_PROJECT, title = "Add project…", subtitle = "Choose a folder on " .. ctx.server, icon = "plus" }
+	local project, why = rex.ui.pick({
+		title = "New session on " .. ctx.server,
+		placeholder = "Choose a project",
+		items = rows,
+	})
+	if project == nil then
+		return stop(why)
+	end
+	if project == ADD_PROJECT then
+		local start = config.roots[1]
+		start = type(start) == "table" and (start.path or start[1]) or start or "~"
+		project, why = remote_add(ctx, api, start)
+		if project == nil then
+			return stop(why)
+		end
+	end
+	local name = basename(project)
+
+	-- The checkout: the project folder, a new worktree, or a worktree folder
+	-- found in <repo>/.worktrees or <worktrees>/<project>.
+	local wt_root = (config.worktrees or "~/.rex/worktrees"):gsub("/+$", "")
+	if rhome ~= nil and wt_root:sub(1, 2) == "~/" then
+		wt_root = rhome .. wt_root:sub(2)
+	end
+	local key = ctx.server .. ":" .. project
+	local choices = {
+		{ id = CURRENT, title = "Current checkout", subtitle = remote_short(project, rhome), icon = "folder" },
+		{ id = NEW_WORKTREE, title = "New worktree…", icon = "plus" },
+	}
+	for _, dir in ipairs({ project .. "/.worktrees", wt_root .. "/" .. name }) do
+		for _, t in ipairs((remote_dirs(ctx, api, dir))) do
+			choices[#choices + 1] = { id = t, title = basename(t), subtitle = remote_short(t, rhome), icon = "branch" }
+		end
+	end
+	local last = load_state().last[key]
+	if last ~= nil then
+		for i, row in ipairs(choices) do
+			if row.id == last and i > 1 then
+				table.remove(choices, i)
+				table.insert(choices, 1, row)
+				break
+			end
+		end
+	end
+	local choice
+	choice, why = rex.ui.pick({ title = name, placeholder = "Choose where to work", items = choices })
+	if choice == nil then
+		return stop(why)
+	end
+
+	local dir, label, command = project, name, nil
+	if choice == NEW_WORKTREE then
+		local branch
+		branch, why = rex.ui.input({
+			title = "New worktree in " .. name,
+			placeholder = "Branch name (new ones start from HEAD)",
+			confirm = "Create worktree",
+		})
+		if branch == nil then
+			return stop(why)
+		end
+		branch = trim(branch)
+		if branch == "" then
+			return
+		end
+		dir = wt_root .. "/" .. name .. "/" .. branch:gsub("[/\\:]", "-")
+		label = name .. " · " .. branch
+		-- git runs on that machine as the session starts: use the branch if it
+		-- exists (locally or on origin), else make it from HEAD. Then cd into
+		-- the worktree and hand over to the login shell; on failure the shell
+		-- stays in the project so the error can be read.
+		local b, d = sh_quote(branch), sh_quote(dir)
+		local script = "if git show-ref --verify --quiet refs/heads/" .. b
+			.. " || git show-ref --verify --quiet refs/remotes/origin/" .. b
+			.. "; then git worktree add " .. d .. " " .. b
+			.. "; else git worktree add -b " .. b .. " " .. d .. "; fi && cd " .. d
+			.. '; exec "${SHELL:-/bin/sh}" -l'
+		command = { "/bin/sh", "-c", script }
+		load_state().last[key] = dir
+	else
+		if choice ~= CURRENT then
+			dir = choice
+			label = name .. " · " .. basename(dir)
+		end
+		load_state().last[key] = choice == CURRENT and CURRENT or dir
+	end
+	save_state()
+
+	local options = { cwd = project }
+	if command == nil then
+		options.cwd = dir
+	else
+		options.command = command
+	end
+	local session, failed = api.call("session.create", {
+		label = label,
+		initial_windows = {
+			{
+				window_label = "shell",
+				layout = rex.layout.block({ flavor = "com.superlogical.terminal.shell", options = options }),
+			},
+		},
+	})
+	if session == nil then
+		error(failed, 0)
+	end
+	rex.client.queue("session.select", { session_id = session.session_id })
+end
+
 -- run is the body of New Session in Project…
 local function run(ctx)
 	resolve()
-	-- The projects are on this server's machine. A session on another host
-	-- would start in a folder that may not exist there.
-	if ctx ~= nil and ctx.server ~= nil then
-		fail("the session is on " .. ctx.server .. ", and the projects are here")
-	end
 	-- stop ends the action. A person who cancels is not worth a log line.
 	local function stop(why)
 		if why ~= "cancelled" then
 			rex.log("warn", "new_project_session: " .. tostring(why))
 		end
+	end
+	-- The focused session is on another server: list and open that
+	-- machine's projects instead of this one's.
+	if ctx ~= nil and ctx.server ~= nil then
+		return remote_run(ctx, stop)
 	end
 
 	-- 1. The project.
