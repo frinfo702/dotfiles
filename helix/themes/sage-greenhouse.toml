@@ -13,13 +13,16 @@ inherits = "vercel-dark"
 "keyword.control.import" = "pink"
 "function.builtin" = "purple"
 "variable.other.member" = "editor_foreground"
+# vercel-dark paints popups in the selection color, which hides the selected row in pickers;
+# use the panel color instead so floats stay distinct from both the editor and the selection
+"ui.popup" = { fg = "text", bg = "surface" }
 
 [palette]
 background = "#eef2ea"
 surface = "#e0e8da"
 elevated_surface = "#d5ddcf"
 element_hover = "#e4e8e0"
-element_selected = "#cfe0cb"
+element_selected = "#bac3b7"
 active_line = "#e5ece0"
 highlighted_line = "#cfe0cb"
 selection = "#cfe0cb"

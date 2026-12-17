@@ -36,7 +36,7 @@ M.schema = {
   {
     key = "ui.theme",
     label = "Theme",
-    default = "default",
+    default = "garnet-midnight",
     options = themes,
     desc = "Colorscheme. Helix themes are ported via nvim/scripts/helix2nvim.py. <CR> opens a live-preview picker.",
     apply = function(v)

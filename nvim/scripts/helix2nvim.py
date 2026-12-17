@@ -71,6 +71,8 @@ UI = {
     "Changed": {"fg": ["diff.delta"]},
     "Removed": {"fg": ["diff.minus"]},
     "SnacksIndent": {"fg": ["ui.virtual.indent-guide"]},
+    "SnacksPickerDir": {"fg": ["comment"]},  # snacks links it to NonText, too faint to read
+    "SnacksPickerListCursorLine": {"bg": ["ui.menu.selected"]},
     "HxModeNormal": ["ui.statusline.normal"],
     "HxModeInsert": ["ui.statusline.insert"],
     "HxModeSelect": ["ui.statusline.select"],

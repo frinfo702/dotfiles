@@ -9,7 +9,7 @@ import pathlib
 
 OUT = pathlib.Path(__file__).resolve().parent.parent / "helix" / "themes"
 
-KEYS = "bg pn fg ln cm kw str fn ty num op acc sel cl warn err".split()
+KEYS = "bg pn fg ln cm kw str fn ty num op acc sel cl warn err cur".split()  # cur is optional, defaults to acc
 THEMES = {
     "indigo-monastery": "161a2e 1e2340 d6d8ea 4a5078 6b7199 a99be8 d9b872 8fb6f2 7ccfc4 e59a8a 9aa0c8 d9b872 2e3560 1c2138 e2b45f e5737a",
     "plum-lounge": "1c1520 261c2b e6d9e6 574760 7e6a85 d68bc7 e8c18c b7a0f0 8ccfd0 f0a08a a893ad d68bc7 3b2a42 231a28 e8c18c f07888",
@@ -24,6 +24,9 @@ THEMES = {
     "lilac-daydream": "f4f1f9 e8e2f2 2c2638 b0a6c4 9488ab 6a4ac0 3a7a6a a0407a 2a6aa0 c0602a 7a7090 6a4ac0 e2daf4 ece7f5 a07a10 c03a50",
     "graphite-whiteboard": "fafaf8 ededea 1e1e1e b4b4ae 8e8e88 1f3fbf 1e7a3a b3261e 6a3fa0 c25e00 6a6a66 1f3fbf dfe4f5 f2f2ef c25e00 b3261e",
     "coral-coastline": "fdf6f2 f5e6de 2b2a33 c4ada4 a08e88 d0503c 2a7f8a 2c4f9a 5a7a2a b04a8a 7a6e70 d0503c f8d8cc f9ede7 a87000 c02f3a",
+    "bone-abyss": "000000 0d0d0c d0cabd 2e2c28 4d4a44 f6f1e6 9f998d f6f1e6 d0cabd d0cabd 6a665e d0cabd 24221e 0a0a09 c9a85a c9605a",
+    "fuchsia-noir": "000000 111111 e6e6e6 3a3a3a 6b6b6b ffffff a6a6a6 ffffff e6e6e6 e6e6e6 808080 e6e6e6 333333 0f0f0f d7af5f ff5f5f ff4fd8",
+    "garnet-midnight": "0c0909 161010 c9bebe 3d3030 5e4e4e c8505a a89a9a eee4e4 c9bebe c8505a 726262 c8505a 2e1a1c 130e0e d0a050 e05a5a",
 }
 
 # vercel-dark maps these differently from the preview; pin them to the preview roles.
@@ -40,6 +43,9 @@ SCOPES = """\
 "keyword.control.import" = "pink"
 "function.builtin" = "purple"
 "variable.other.member" = "editor_foreground"
+# vercel-dark paints popups in the selection color, which hides the selected row in pickers;
+# use the panel color instead so floats stay distinct from both the editor and the selection
+"ui.popup" = { fg = "text", bg = "surface" }
 """
 
 
@@ -58,7 +64,7 @@ def palette(c):
         "surface": c["pn"],
         "elevated_surface": mix(c["pn"], fg, 0.06),
         "element_hover": mix(bg, fg, 0.05),
-        "element_selected": c["sel"],
+        "element_selected": mix(c["pn"], fg, 0.2),  # selected row in floats (pickers, completion)
         "active_line": c["cl"],
         "highlighted_line": c["sel"],
         "selection": c["sel"],
@@ -87,7 +93,7 @@ def palette(c):
         "muted_blue": c["str"],
         "comment": c["cm"],
         "syntax_punctuation": c["op"],
-        "cursor": c["acc"],
+        "cursor": c.get("cur", c["acc"]),
         "diagnostic_error": c["err"],
         "diagnostic_warning": c["warn"],
         "diagnostic_info": c["ty"],
