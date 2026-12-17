@@ -108,7 +108,7 @@
 
           # language servers used by nvim (see nvim/lua/config/settings.lua)
           lsp = with pkgs; [
-            pyright
+            ty
             basedpyright
             ruff
             typescript-language-server

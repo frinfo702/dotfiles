@@ -37,8 +37,8 @@ nix flake update && nix profile upgrade cli      # 更新
 // <project>/.nvim/settings.json の例
 {
   "lsp": {
-    "servers": { "pyright": false, "basedpyright": true },
-    "config": { "basedpyright": { "settings": { "basedpyright": { "analysis": { "typeCheckingMode": "strict" } } } } }
+    "servers": { "ruff": false },
+    "config": { "ty": { "settings": { "ty": { "inlayHints": { "variableTypes": false } } } } }
   },
   "format": { "by_ft": { "python": ["black"] } }
 }

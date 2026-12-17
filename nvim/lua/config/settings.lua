@@ -196,14 +196,14 @@ M.schema = {
     label = "Server settings",
     table = true,
     default = {},
-    desc = 'Per-server overrides merged over nvim/after/lsp/<name>.lua, e.g. {"pyright": {"settings": {...}}}. Edit in JSON (press e).',
+    desc = 'Per-server overrides merged over nvim/after/lsp/<name>.lua, e.g. {"ty": {"settings": {...}}}. Edit in JSON (press e).',
   },
   { servers = true }, -- one row per server in lsp.servers, rendered by the panel
 }
 
 -- `true`: start when the binary is found (project node_modules/.venv first, then PATH).
 M.servers_default = {
-  pyright = true,
+  ty = true,
   basedpyright = false,
   ruff = true,
   ts_ls = true,
