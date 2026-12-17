@@ -99,3 +99,5 @@ export PATH="$PATH:$(go env GOPATH)/bin"
 alias fx-fork='~/src/github.com/frinfo702/fx/zig-out/bin/fx'
 
 export EDITOR='hx'
+
+export PATH="/Users/ken702/.nanocode/bin:$PATH"
