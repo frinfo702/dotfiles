@@ -36,7 +36,7 @@ M.schema = {
   {
     key = "ui.theme",
     label = "Theme",
-    default = "arc-raiders-dark",
+    default = "default",
     options = themes,
     desc = "Colorscheme. Helix themes are ported via nvim/scripts/helix2nvim.py. <CR> opens a live-preview picker.",
     apply = function(v)
