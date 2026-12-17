@@ -10,7 +10,7 @@ Neovim 0.12+。helix の体験（テーマ・LSP・UI・キー）を移植した
 | プロジェクト固有の設定 | `:Settings` で `<Tab>` → `<project>/.nvim/settings.json` |
 | 設定項目とデフォルト値 | `lua/config/settings.lua` |
 | プラグイン | `lua/config/plugins.lua`（バージョンは `nvim-pack-lock.json`） |
-| LSP サーバーごとの設定 | `lsp/<name>.lua` |
+| LSP サーバーごとの設定 | `after/lsp/<name>.lua` |
 | キーマップ | `lua/config/keymaps.lua` |
 
 `settings.json` はデフォルトとの差分だけを持つので、`git diff` を見れば何を変えたか分かります。
@@ -21,7 +21,7 @@ Neovim 0.12+。helix の体験（テーマ・LSP・UI・キー）を移植した
 プロジェクト優先で解決します。
 
 - バイナリ: `<root>/node_modules/.bin` → `<root>/.venv/bin` → `<root>/venv/bin` → `$PATH`
-- 設定: lspconfig のデフォルト < `lsp/<name>.lua` < `settings.json` の `lsp.config` < `.nvim/settings.json` の `lsp.config`
+- 設定: lspconfig のデフォルト < `after/lsp/<name>.lua` < `settings.json` の `lsp.config` < `.nvim/settings.json` の `lsp.config`
 
 グローバルなサーバーは dotfiles の `flake.nix`（CLI ツール全体と同じ env）で管理しています（`~/.nix-profile/bin` に入る）。
 

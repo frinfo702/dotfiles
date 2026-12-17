@@ -1,6 +1,7 @@
 -- LSP, helix style: no installer, servers come from the project first, then PATH.
 -- Config layers per server (later wins):
---   nvim-lspconfig defaults < nvim/lsp/<name>.lua < settings.json "lsp.config" < <project>/.nvim/settings.json "lsp.config"
+--   nvim-lspconfig defaults < nvim/after/lsp/<name>.lua < settings.json "lsp.config" < <project>/.nvim/settings.json "lsp.config"
+-- (`after/lsp` sorts after plugin runtime dirs in 'runtimepath', so it overrides them.)
 -- Binary lookup: <root>/node_modules/.bin, <root>/.venv/bin, <root>/venv/bin, then $PATH.
 local S = require("config.settings")
 local M = {}
