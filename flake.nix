@@ -111,6 +111,7 @@
             ty
             basedpyright
             ruff
+            jdk21 # metals needs Java 17+ (system Java may be older)
             typescript-language-server
             biome
             gopls

@@ -148,6 +148,7 @@ M.schema = {
       lua = { "stylua" },
       python = { "ruff_format" },
       rust = { "rustfmt" },
+      zig = { "zigfmt" },
       go = { "goimports", "gofmt" },
       c = { "clang-format" },
       cpp = { "clang-format" },

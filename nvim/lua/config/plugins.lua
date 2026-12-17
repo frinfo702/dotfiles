@@ -82,6 +82,19 @@ require("conform").setup({
       return { timeout_ms = 1000 }
     end
   end,
+  formatters = {
+    scalafmt = {
+      args = function(_, ctx)
+        local conf = vim.fs.find(".scalafmt.conf", { upward = true, type = "file", path = ctx.dirname })[1]
+        if conf then
+          return { "--stdin", "--config", conf }
+        end
+        -- scalafmt refuses --stdin without a config; fall back to Scala 3 defaults.
+        -- shortcut: version pinned; bump it when the scalafmt launcher is upgraded.
+        return { "--stdin", "--config-str", "version = 3.10.1, runner.dialect = scala3" }
+      end,
+    },
+  },
 })
 -- read formatters from settings on every lookup, so :Settings / project files apply live
 require("conform").formatters_by_ft = setmetatable({}, {

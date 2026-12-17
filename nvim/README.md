@@ -46,6 +46,20 @@ nix flake update && nix profile upgrade cli      # 更新
 
 プロジェクトのファイルは初回に信頼するか聞かれます（`vim.secure`）。
 
+## 言語サポート
+
+| 言語 | LSP | フォーマッタ |
+| --- | --- | --- |
+| Python (uv) | `ty`, `ruff` | `ruff format` |
+| Scala 3 | `metals` | `scalafmt` |
+| C / C++ | `clangd` | `clang-format` |
+| Zig | `zls` | `zig fmt` |
+| Rust | `rust-analyzer` | `rustfmt` |
+
+Treesitter のパーサーは、そのファイルタイプを初めて開いたときにインストールされます。
+Scala は `.scalafmt.conf` があればそれを使い、なければ Scala 3 のデフォルト設定で整形します。
+`metals` は `cs install metals` で 1.6.9 以上にしてください（以前の版は Neovim で file watcher の glob エラーを出します）。
+
 ## テーマ
 
 `colors/*.lua` は `helix/themes/*.toml` から生成しています。helix 側を編集したら再生成してください。
