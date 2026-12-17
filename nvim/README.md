@@ -72,11 +72,15 @@ nvim/scripts/setup-python.sh
 
 ## テーマ
 
-`colors/*.lua` は `helix/themes/*.toml` から生成しています。helix 側を編集したら再生成してください。
+`colors/*.lua` は `helix/themes/*.toml` から生成しています。配色は `scripts/gen-palette-helix-themes.py` の表で管理しているので、表を編集したら helix と nvim の両方を再生成してください。
 
 ```sh
-python3 nvim/scripts/helix2nvim.py
+python3 scripts/gen-palette-helix-themes.py | xargs python3 nvim/scripts/helix2nvim.py
 ```
+
+ほかの helix テーマを nvim に移すときは、`python3 nvim/scripts/helix2nvim.py <name>` のように名前を指定します。
+
+`mitchell-hashimoto-dark`（本人の vim 設定の One Half Dark）と `jeff-dean-dark`（Emacs のダーク背景の標準配色）は生成ではなく手書きなので、直接編集してください。
 
 ## プラグイン
 

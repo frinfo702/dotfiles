@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Convert helix themes (helix/themes/*.toml) into nvim colorschemes (nvim/colors/*.lua).
 
-Usage: python3 nvim/scripts/helix2nvim.py   (re-run after editing a helix theme)
+Usage: python3 nvim/scripts/helix2nvim.py NAME...   (re-run after editing one of those helix themes)
 Resolution mirrors helix: `inherits` merges parent theme + palette, and a scope
 like `keyword.control.conditional` falls back to `keyword.control`, then `keyword`.
 """
-import pathlib, tomllib
+import pathlib, sys, tomllib
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 SRC = ROOT / "helix" / "themes"
@@ -319,7 +319,7 @@ def convert(name):
 
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
-    names = sorted(p.stem for p in SRC.glob("*.toml"))
+    names = sys.argv[1:] or sys.exit("usage: helix2nvim.py NAME...  (helix/themes/NAME.toml)")
     for n in names:
         convert(n)
     print(f"converted {len(names)} themes -> {OUT}")
