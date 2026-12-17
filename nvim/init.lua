@@ -15,6 +15,9 @@ require("config.keymaps")
 require("config.copy")
 settings.apply_all()
 
+-- Jupyter notebook support (.ipynb)
+require("config.jupyter")
+
 -- :Nigga command - お祭り絵文字が飛び出る
 require("config.nigga-party")
 

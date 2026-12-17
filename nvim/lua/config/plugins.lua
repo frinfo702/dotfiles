@@ -13,6 +13,9 @@ vim.api.nvim_create_autocmd("PackChanged", {
       end
       vim.cmd("TSUpdate")
     end
+    if name == "jupynvim" and (kind == "install" or kind == "update") then
+      dofile(ev.data.path .. "/lua/jupynvim/install.lua").run({ dir = ev.data.path })
+    end
   end,
 })
 
@@ -24,6 +27,7 @@ vim.pack.add({
   "https://github.com/folke/snacks.nvim",
   "https://github.com/folke/which-key.nvim",
   "https://github.com/nvim-mini/mini.nvim",
+  { src = "https://github.com/sheng-tse/jupynvim", version = vim.version.range("*") },
 }, { confirm = false })
 
 local orphans = vim

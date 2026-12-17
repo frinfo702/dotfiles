@@ -9,6 +9,11 @@
       "rev": "016802de402556da54c36bd7359b441266b01cdd",
       "src": "https://github.com/stevearc/conform.nvim"
     },
+    "jupynvim": {
+      "rev": "86a47c601630ce03ebc203e78b400537dd982394",
+      "src": "https://github.com/sheng-tse/jupynvim",
+      "version": ">=0.0.0"
+    },
     "mini.nvim": {
       "rev": "a6e23131010b800ecbab85fa6adc0ff38eae2c2d",
       "src": "https://github.com/nvim-mini/mini.nvim"

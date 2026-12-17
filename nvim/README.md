@@ -1,6 +1,6 @@
 # nvim
 
-Neovim 0.12+。helix の体験（テーマ・LSP・UI・キー）を移植した構成。
+Neovim 0.13+。helix の体験（テーマ・LSP・UI・キー）を移植した構成。
 
 ## 設定はどこにあるか
 
@@ -59,6 +59,16 @@ nix flake update && nix profile upgrade cli      # 更新
 Treesitter のパーサーは、そのファイルタイプを初めて開いたときにインストールされます。
 Scala は `.scalafmt.conf` があればそれを使い、なければ Scala 3 のデフォルト設定で整形します。
 `metals` は `cs install metals` で 1.6.9 以上にしてください（以前の版は Neovim で file watcher の glob エラーを出します）。
+
+## Jupyter
+
+初回だけ `python3` カーネルを登録します（`uv` と `ipykernel` は実行時に uv が用意します）。
+
+```sh
+nvim/scripts/setup-python.sh
+```
+
+`.ipynb` を開くとカーネルが起動し、`ty` と `ruff` もノートブックに接続します。セルの実行は `<leader>nr` / `<S-CR>`、全セルは `<leader>nR`、カーネル選択は `<leader>nK` です。
 
 ## テーマ
 
